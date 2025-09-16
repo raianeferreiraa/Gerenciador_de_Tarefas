@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Cadastro de Tarefas</title>
+<!-- Bootstrap core CSS -->
+<link href="/webjars/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+<link rel="stylesheet" type="text/css" media="all" href="../../css/style.css" />
+</head>
+<body>
+<div th:replace="fragments/alert"></div>
+<!-- O formulário agora verifica se a tarefa tem um ID para escolher a URL correta -->
+<form method="POST" th:action="${tarefa.id == null} ? @{/tarefas/salvar} : @{/tarefas/editar}" th:object="${tarefa}">
+
+<div th:replace="fragments/validacao :: validacao"></div>
+
+<!-- Campo oculto para enviar o ID da tarefa durante a edição -->
+<input type="hidden" th:field="*{id}" />
+
+<div class="mb-3">
+ <label for="nome" class="form-label">Nome da Tarefa</label>
+ <input type="text" class="form-control" id="nome" name="nome" th:field="*{nome}" >
+ <div class="invalid-feedback" th:if="${#fields.hasErrors('nome')}" th:errors="*{nome}"></div>
+</div>
+
+<div class="mb-3">
+ <label for="dataEntrega" class="form-label">Data entrega: </label>
+ <input type="date" class="form-control" id="dataEntrega" name="dataEntrega" th:field="*{dataEntrega}" >
+ <div class="invalid-feedback" th:if="${#fields.hasErrors('dataEntrega')}" th:errors="*{dataEntrega}"></div>
+</div>
+
+<div class="mb-3">
+ <label for="responsavel" class="form-label">Responsável: </label>
+ <input type="text" class="form-control" id="responsavel" name="responsavel" th:field="*{responsavel}" >
+ <div class="invalid-feedback" th:if="${#fields.hasErrors('responsavel')}" th:errors="*{responsavel}"></div>
+</div>
+
+<button type="submit" class="btn btn-primary">Submit</button>
+</form>
+
+<div >&copy; 2024 modelo estático</div>
+</body>
+</html>
